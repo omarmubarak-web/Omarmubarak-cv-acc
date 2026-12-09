@@ -8,6 +8,32 @@ portraitMotion.rel = 'stylesheet';
 portraitMotion.href = 'portrait-motion.css';
 document.head.append(portraitMotion);
 
+// Add a compact, responsive showcase for the employer logos.
+const companyStyles = document.createElement('link');
+companyStyles.rel = 'stylesheet';
+companyStyles.href = 'company-logos.css';
+document.head.append(companyStyles);
+
+const experienceSection = document.querySelector('.experience-section');
+if (experienceSection && !document.querySelector('.companies-section')) {
+  const companies = document.createElement('section');
+  companies.className = 'companies-section';
+  companies.setAttribute('aria-labelledby', 'companies-title');
+  companies.innerHTML = `
+    <div class="container">
+      <div class="companies-heading">
+        <p class="eyebrow"><i></i><b data-ar="محطات مهنية" data-en="Career highlights">محطات مهنية</b></p>
+        <h2 id="companies-title" data-ar="شركات ساهمت في مسيرتي" data-en="Organizations in my career">شركات ساهمت في مسيرتي</h2>
+      </div>
+      <div class="company-logos" aria-label="Companies">
+        <div class="company-logo"><img src="assets/companies/mushtraiyati.svg" alt="مشترياتي — Mushtraiyati" loading="lazy"></div>
+        <div class="company-logo"><img src="assets/companies/premier.svg" alt="Premier" loading="lazy"></div>
+        <div class="company-logo"><img src="assets/companies/elsafwa.svg" alt="شركة الصفوة للسيارات — Elsafwa Automotive Company" loading="lazy"></div>
+      </div>
+    </div>`;
+  experienceSection.insertAdjacentElement('afterend', companies);
+}
+
 const portraitFrame = document.querySelector('.portrait-frame');
 const firstPortrait = portraitFrame?.querySelector('img');
 if (portraitFrame && firstPortrait) {

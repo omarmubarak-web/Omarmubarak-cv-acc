@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 190" role="img" aria-labelledby="title">
+  <title id="title">مشترياتي Mushtraiyati</title>
+  <rect width="560" height="190" fill="#fff"/>
+  <g fill="#30383a" font-family="Arial, sans-serif" font-weight="700">
+    <text x="20" y="78" font-size="72" text-anchor="start">مشترياتي</text>
+    <text x="20" y="151" font-size="48">Mushtraiyati</text>
+  </g>
+  <path d="M484 12c-29 1-49 19-48 43 1 17 10 27 26 34-32 10-50 24-50 48 0 21 15 38 33 47l43-35c-15-17-26-31-26-44 0-13 12-20 38-25 23-5 38-19 38-38 0-18-18-31-54-30z" fill="#d71920"/>
+</svg>
