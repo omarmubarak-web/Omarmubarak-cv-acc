@@ -2,12 +2,26 @@ const langButton = document.querySelector('.lang-toggle');
 const menuButton = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
-// Load the portrait motion as a separate stylesheet so it can be disabled
-// cleanly by the user's reduced-motion preference.
+// Load portrait motion and the crossfade between both profile photos.
 const portraitMotion = document.createElement('link');
 portraitMotion.rel = 'stylesheet';
 portraitMotion.href = 'portrait-motion.css';
 document.head.append(portraitMotion);
+
+const portraitFrame = document.querySelector('.portrait-frame');
+const firstPortrait = portraitFrame?.querySelector('img');
+if (portraitFrame && firstPortrait) {
+  firstPortrait.classList.add('portrait-slide', 'portrait-slide-first');
+  firstPortrait.fetchPriority = 'high';
+
+  const secondPortrait = document.createElement('img');
+  secondPortrait.className = 'portrait-slide portrait-slide-second';
+  secondPortrait.src = '%D8%B5%D9%88%D8%B1%D8%A9%20%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9%20-%20%D8%B9%D9%85%D8%B1%20%D9%85%D8%A8%D8%A7%D8%B1%D9%83%202026.jpeg';
+  secondPortrait.alt = '';
+  secondPortrait.setAttribute('aria-hidden', 'true');
+  secondPortrait.loading = 'lazy';
+  portraitFrame.append(secondPortrait);
+}
 
 function setLanguage(language) {
   const en = language === 'en';
