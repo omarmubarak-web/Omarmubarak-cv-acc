@@ -2,6 +2,13 @@ const langButton = document.querySelector('.lang-toggle');
 const menuButton = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
+// Load the portrait motion as a separate stylesheet so it can be disabled
+// cleanly by the user's reduced-motion preference.
+const portraitMotion = document.createElement('link');
+portraitMotion.rel = 'stylesheet';
+portraitMotion.href = 'portrait-motion.css';
+document.head.append(portraitMotion);
+
 function setLanguage(language) {
   const en = language === 'en';
   document.documentElement.lang = language;
@@ -43,13 +50,11 @@ document.addEventListener('keydown', (event) => {
 
 setLanguage(localStorage.getItem('cv-language') || 'ar');
 
-// Scroll progress indicator
 const progress = document.createElement('div');
 progress.className = 'scroll-progress';
 progress.setAttribute('aria-hidden', 'true');
 document.body.prepend(progress);
 
-// Back-to-top control
 const backToTop = document.createElement('button');
 backToTop.className = 'back-to-top';
 backToTop.type = 'button';
@@ -71,7 +76,6 @@ function updateScrollUi() {
 window.addEventListener('scroll', updateScrollUi, { passive: true });
 updateScrollUi();
 
-// Subtle entrance motion for content sections
 const revealTargets = document.querySelectorAll('.section, .metrics-grid, .portrait-wrap');
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   revealTargets.forEach((element) => element.classList.add('reveal'));
@@ -86,10 +90,8 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   revealTargets.forEach((element) => observer.observe(element));
 }
 
-// Highlight the current navigation section
 const sections = [...document.querySelectorAll('main section[id]')];
 const navAnchors = [...document.querySelectorAll('.nav-links a[href^="#"]')];
-
 if ('IntersectionObserver' in window) {
   const navObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -102,14 +104,12 @@ if ('IntersectionObserver' in window) {
   sections.forEach((section) => navObserver.observe(section));
 }
 
-// Convert the unavailable cv.html link into a reliable print/PDF action
 const downloadButton = document.querySelector('.download-btn');
 if (downloadButton) {
   downloadButton.removeAttribute('href');
   downloadButton.setAttribute('role', 'button');
   downloadButton.setAttribute('tabindex', '0');
   downloadButton.setAttribute('aria-label', 'Print or save CV as PDF');
-
   const printCV = () => window.print();
   downloadButton.addEventListener('click', (event) => {
     event.preventDefault();

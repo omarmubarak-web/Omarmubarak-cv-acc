@@ -1,0 +1,19 @@
+/* Gentle, low-amplitude motion for the profile portrait. */
+.portrait-frame {
+  transform-origin: 50% 88%;
+  animation: portrait-gentle-sway 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes portrait-gentle-sway {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -4px, 0) rotate(.7deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-frame {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}
