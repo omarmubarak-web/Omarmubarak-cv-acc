@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 190" role="img" aria-labelledby="title">
   <title id="title">Premier</title>
-  <rect width="560" height="190" fill="#fff"/>
   <path d="M55 120c8-43 23-69 49-69h337c35 0 43 37 24 68-15 25-35 38-69 38H46z" fill="#e62431"/>
   <text x="89" y="128" fill="#fff" font-family="Georgia, serif" font-size="72" font-style="italic" font-weight="700">Premier</text>
   <g transform="translate(420 24)">

@@ -2,13 +2,13 @@ const langButton = document.querySelector('.lang-toggle');
 const menuButton = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
-// Load portrait motion and the crossfade between both profile photos.
+// Keep the existing portrait image and its gentle sway; do not rotate photos.
 const portraitMotion = document.createElement('link');
 portraitMotion.rel = 'stylesheet';
 portraitMotion.href = 'portrait-motion.css';
 document.head.append(portraitMotion);
 
-// Add a compact, responsive showcase for the employer logos.
+// Add the responsive employer-logo showcase styles.
 const companyStyles = document.createElement('link');
 companyStyles.rel = 'stylesheet';
 companyStyles.href = 'company-logos.css';
@@ -32,21 +32,6 @@ if (experienceSection && !document.querySelector('.companies-section')) {
       </div>
     </div>`;
   experienceSection.insertAdjacentElement('afterend', companies);
-}
-
-const portraitFrame = document.querySelector('.portrait-frame');
-const firstPortrait = portraitFrame?.querySelector('img');
-if (portraitFrame && firstPortrait) {
-  firstPortrait.classList.add('portrait-slide', 'portrait-slide-first');
-  firstPortrait.fetchPriority = 'high';
-
-  const secondPortrait = document.createElement('img');
-  secondPortrait.className = 'portrait-slide portrait-slide-second';
-  secondPortrait.src = '%D8%B5%D9%88%D8%B1%D8%A9%20%D8%B4%D8%AE%D8%B5%D9%8A%D8%A9%20-%20%D8%B9%D9%85%D8%B1%20%D9%85%D8%A8%D8%A7%D8%B1%D9%83%202026.jpeg';
-  secondPortrait.alt = '';
-  secondPortrait.setAttribute('aria-hidden', 'true');
-  secondPortrait.loading = 'lazy';
-  portraitFrame.append(secondPortrait);
 }
 
 function setLanguage(language) {
