@@ -7,6 +7,7 @@
 .companies-heading { text-align: center; margin-bottom: 42px; }
 .companies-heading .eyebrow { justify-content: center; }
 .companies-heading h2 { color: #e7f2f7; font-size: clamp(26px, 4vw, 38px); margin: 12px 0 0; }
+.companies-hint { color: #9db1c1; font-size: 13px; margin: 10px 0 0; }
 .company-logos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -31,7 +32,11 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   animation: logo-bubble-float 6.5s ease-in-out infinite;
-  transition: border-radius 400ms ease, box-shadow 250ms ease, filter 250ms ease;
+  transition: border-radius 400ms ease, box-shadow 250ms ease, filter 250ms ease, outline-color 180ms ease;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 .company-logo::before {
   content: "";
@@ -45,6 +50,7 @@
   background: rgba(255,255,255,.42);
   filter: blur(4px);
   transform: rotate(-35deg);
+  pointer-events: none;
 }
 .company-logo::after {
   content: "";
@@ -55,16 +61,16 @@
   border: 1px solid rgba(228, 250, 255, .13);
   pointer-events: none;
 }
-/* Move neighboring bubbles in opposite directions for a reciprocal motion. */
 .company-logo:nth-child(2) { animation-delay: -2.15s; animation-direction: reverse; }
 .company-logo:nth-child(3) { animation-delay: -4.3s; }
-.company-logo:hover {
+.company-logo:hover,
+.company-logo.selected {
   animation-play-state: paused;
   border-radius: 50%;
   box-shadow: inset 9px 10px 28px rgba(255,255,255,.12), inset -12px -16px 32px rgba(86,186,213,.18), 0 24px 52px rgba(0,0,0,.34), 0 0 38px rgba(86,186,213,.16);
   filter: brightness(1.12);
 }
-/* Give each logo a clean white surface while keeping the surrounding bubble translucent. */
+.company-logo:focus-visible { outline: 3px solid #8edbe8; outline-offset: 5px; }
 .company-logo img {
   display: block;
   width: 100%;
@@ -75,8 +81,37 @@
   background: #fff;
   border-radius: 12px;
   filter: drop-shadow(0 3px 6px rgba(0,0,0,.14));
+  pointer-events: none;
 }
-
+.company-experience {
+  max-width: 900px;
+  margin: 38px auto 0;
+  padding: clamp(22px, 4vw, 36px);
+  color: #e7f2f7;
+  background: linear-gradient(145deg, rgba(20,46,69,.96), rgba(12,29,47,.96));
+  border: 1px solid rgba(195,239,249,.25);
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.22);
+  animation: company-panel-in 260ms ease both;
+}
+.company-experience[hidden] { display: none; }
+.company-experience h3 { margin: 0; color: #c1f3f5; font-size: clamp(20px, 3vw, 28px); line-height: 1.45; }
+.company-experience-role { margin: 8px 0 4px; color: #e7f2f7; font-size: 16px; font-weight: 800; }
+.company-experience-meta { margin: 0; color: #9db1c1; font-size: 13px; }
+.company-experience-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 28px;
+  margin: 22px 0 0;
+  padding: 18px 22px 0 0;
+  border-top: 1px solid rgba(179,223,239,.16);
+}
+.company-experience-list li { padding-inline-start: 4px; color: #c7d7e0; line-height: 1.8; }
+.company-experience-list li::marker { color: #8edbe8; }
+@keyframes company-panel-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 @keyframes logo-bubble-float {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
   50% { transform: translate3d(0, -13px, 0) rotate(1.5deg); }
@@ -86,12 +121,16 @@
   .companies-section { padding: 62px 0; }
   .company-logos { grid-template-columns: 1fr; gap: 18px; }
   .company-logo { width: min(78vw, 250px); }
+  .company-experience-list { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .company-logo { animation: none; }
+  .company-experience { animation: none; }
 }
 @media print {
   .companies-section { background: #fff !important; color: #10213a; }
   .companies-heading h2 { color: #10213a; }
   .company-logo { animation: none; box-shadow: none; border-color: #b7c4cc; background: #fff; }
+  .company-experience { color: #10213a; background: #fff; box-shadow: none; }
+  .company-experience h3, .company-experience-role, .company-experience-list li { color: #10213a; }
 }
