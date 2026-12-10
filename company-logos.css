@@ -55,6 +55,7 @@
   border: 1px solid rgba(228, 250, 255, .13);
   pointer-events: none;
 }
+/* Move neighboring bubbles in opposite directions for a reciprocal motion. */
 .company-logo:nth-child(2) { animation-delay: -2.15s; animation-direction: reverse; }
 .company-logo:nth-child(3) { animation-delay: -4.3s; }
 .company-logo:hover {
@@ -63,7 +64,18 @@
   box-shadow: inset 9px 10px 28px rgba(255,255,255,.12), inset -12px -16px 32px rgba(86,186,213,.18), 0 24px 52px rgba(0,0,0,.34), 0 0 38px rgba(86,186,213,.16);
   filter: brightness(1.12);
 }
-.company-logo img { display: block; width: 100%; max-width: 220px; height: 105px; object-fit: contain; filter: drop-shadow(0 3px 6px rgba(0,0,0,.14)); }
+/* Give each logo a clean white surface while keeping the surrounding bubble translucent. */
+.company-logo img {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 105px;
+  padding: 12px 16px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 12px;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,.14));
+}
 
 @keyframes logo-bubble-float {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); }
